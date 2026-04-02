@@ -64,7 +64,7 @@ class ListenerCLI:
         listeners = self.make_request("GET", "/")
         rows = [
             {
-                "id": listener.get("listener_id", "")[:16],
+                "id": listener.get("listener_id", ""),
                 "name": listener.get("name", ""),
                 "host": listener.get("host", ""),
                 "port": listener.get("port", ""),
@@ -135,7 +135,7 @@ class ListenerCLI:
         agents = result.get("agents", [])
         rows = [
             {
-                "agent_id": agent.get("agent_id", "")[:16],
+                "agent_id": agent.get("agent_id", ""),
                 "hostname": agent.get("hostname", ""),
                 "status": agent.get("status", ""),
                 "last_seen": agent.get("last_seen", ""),

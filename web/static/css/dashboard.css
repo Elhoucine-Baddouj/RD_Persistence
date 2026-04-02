@@ -1,4 +1,4 @@
-/* Minimal dark layout similar to Havoc UI */
+/* Compact dark layout for the defensive listener lab. */
 :root {
     --bg: #0b0d12;
     --bg-2: #12151d;
@@ -13,9 +13,9 @@
     --warn: #f5c04f;
     --bad: #e05555;
     --info: #7da6ff;
-    --havoc-purple: #b08cff;
-    --havoc-purple-2: #8d6bff;
-    --havoc-blue: #2a3142;
+    --accent-primary: #b08cff;
+    --accent-primary-2: #8d6bff;
+    --accent-panel: #2a3142;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
@@ -30,7 +30,7 @@ html, body {
     font-family: "Segoe UI", sans-serif;
 }
 
-.havoc-app { height: 100vh; display: grid; grid-template-rows: 38px 1fr 12px 180px; }
+.lab-app { height: 100vh; display: grid; grid-template-rows: 38px 1fr 12px 180px; }
 .topbar {
     background:
         linear-gradient(40deg, rgba(159, 12, 12, 0.14) 0%, rgba(255, 60, 60, 0.02) 30%, rgba(0, 0, 0, 0) 60%),
@@ -443,13 +443,13 @@ html, body {
     justify-content: center;
 }
 .listeners-bottom-actions{ display: flex; gap: 10px; }
-.havoc-btn{
+.lab-btn{
     min-width: 72px;
     height: 24px;
     padding: 0 12px;
     border-radius: 3px;
     border: 1px solid #6a56d6;
-    background: linear-gradient(180deg, var(--havoc-purple) 0%, var(--havoc-purple-2) 100%);
+    background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-primary-2) 100%);
     color: #0b0d12;
     font-weight: 600;
     font-size: 12px;
@@ -457,8 +457,8 @@ html, body {
     box-shadow: 0 4px 12px rgba(121, 93, 255, .35);
     transition: transform .12s ease, filter .16s ease;
 }
-.havoc-btn:hover{ filter: brightness(1.07); transform: translateY(-1px); }
-.havoc-btn:disabled{ opacity: 0.45; cursor: not-allowed; filter: none; }
+.lab-btn:hover{ filter: brightness(1.07); transform: translateY(-1px); }
+.lab-btn:disabled{ opacity: 0.45; cursor: not-allowed; filter: none; }
 
 .loot-empty{
     background: #1b1f27;

@@ -1,10 +1,11 @@
+﻿"""
+Listener models for the defensive listener lab.
 """
-Modèles Listener - Représente les canaux d'écoute pour les agents
-"""
-from pydantic import BaseModel, Field, ConfigDict
-from enum import Enum
-from typing import Optional, Dict, Any, Literal
 from datetime import datetime, timezone
+from enum import Enum
+from typing import Any, Dict, Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 def _utc_now() -> datetime:
@@ -12,7 +13,8 @@ def _utc_now() -> datetime:
 
 
 class ListenerProtocol(str, Enum):
-    """Protocoles supportés"""
+    """Supported listener transports."""
+
     HTTPS = "https"
     HTTP = "http"
     DNS = "dns"
@@ -21,20 +23,19 @@ class ListenerProtocol(str, Enum):
 
 
 class ListenerProfile(str, Enum):
-    """Profils de communication"""
+    """Supported lab profiles."""
+
     DEFAULT = "default"
     AMAZON = "amazon"
     GOOGLE = "google"
     MS365 = "ms365"
     CLOUDFLARE = "cloudflare"
-    AZURE = "azure"
-    GITHUB = "github"
-    SLACK = "slack"
     CUSTOM = "custom"
 
 
 class Listener(BaseModel):
-    """Modèle Listener"""
+    """Public listener model."""
+
     listener_id: str = Field(..., description="Unique listener identifier")
     name: str = Field(..., description="Human-readable name")
     protocol: ListenerProtocol = Field(default=ListenerProtocol.HTTPS)
@@ -44,26 +45,16 @@ class Listener(BaseModel):
     enabled: bool = Field(default=True)
     created_at: datetime = Field(default_factory=_utc_now)
     agents_connected: int = Field(default=0)
-    
-    # HTTPS specific
     use_ssl: bool = Field(default=True)
     cert_file: Optional[str] = None
     key_file: Optional[str] = None
-    
-    # C2 Profile customization
     user_agent: str = Field(default="Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
-    callback_path: str = Field(default="/api/beacon")
-    beacon_interval: int = Field(default=5)  # seconds
-    
-    # Domain Fronting
-    domain_front: Optional[str] = None  # e.g., amazonaws.com
-    
-    # Customization
+    callback_path: str = Field(default="/lab/heartbeat")
+    beacon_interval: int = Field(default=5)
+    domain_front: Optional[str] = None
     http_headers: Dict[str, str] = Field(default_factory=dict)
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    # v2 advanced config blob (profiles/http_config/ssl/encryption/etc.)
     config: Dict[str, Any] = Field(default_factory=dict)
-    # operational status (v2)
     status: Literal["offline", "online", "error", "paused"] = Field(default="offline")
     last_modified: datetime = Field(default_factory=_utc_now)
     stats: Dict[str, Any] = Field(default_factory=dict)
@@ -86,7 +77,8 @@ class Listener(BaseModel):
 
 
 class CreateListenerRequest(BaseModel):
-    """Requête création listener"""
+    """Request payload for listener creation."""
+
     name: str
     protocol: ListenerProtocol = ListenerProtocol.HTTPS
     host: str = "127.0.0.1"
@@ -102,12 +94,12 @@ class CreateListenerRequest(BaseModel):
     domain_front: Optional[str] = None
     http_headers: Dict[str, str] = Field(default_factory=dict)
     metadata: Dict[str, Any] = Field(default_factory=dict)
-    # v2: full nested config (http_config, beacon_config, ssl_config, encryption_config, proxy_config, etc.)
     config: Dict[str, Any] = Field(default_factory=dict)
 
 
 class UpdateListenerRequest(BaseModel):
-    """Requête mise à jour listener"""
+    """Request payload for listener updates."""
+
     name: Optional[str] = None
     enabled: Optional[bool] = None
     beacon_interval: Optional[int] = None

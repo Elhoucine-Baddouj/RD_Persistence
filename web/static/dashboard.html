@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>C2 Persistence</title>
+    <title>Defensive Listener Lab</title>
     <link rel="stylesheet" href="/static/css/dashboard.css">
 </head>
 <body>
-    <div class="havoc-app">
+    <div class="lab-app">
         <header class="topbar">
             <div class="brand">
                 <img src="/static/logo.png" alt="Lab Logo" class="brand-logo">
@@ -115,13 +115,13 @@
                     </div>
                     <div class="listeners-bottom-bar">
                         <div class="listeners-bottom-actions">
-                            <button id="listener-add-btn" class="havoc-btn" type="button">Add</button>
-                            <button id="listener-start-btn" class="havoc-btn" type="button" onclick="startSelectedListener()">Start</button>
-                            <button id="listener-stop-btn" class="havoc-btn" type="button" onclick="stopSelectedListener()">Stop</button>
-                            <button id="listener-stats-btn" class="havoc-btn" type="button" onclick="showSelectedListenerStats()">Stats</button>
-                            <button id="listener-export-btn" class="havoc-btn" type="button" onclick="exportSelectedListener()">Export</button>
-                            <button id="listener-remove-btn" class="havoc-btn" type="button" disabled>Remove</button>
-                            <button id="listener-edit-btn" class="havoc-btn" type="button" disabled>Edit</button>
+                            <button id="listener-add-btn" class="lab-btn" type="button">Add</button>
+                            <button id="listener-start-btn" class="lab-btn" type="button" onclick="startSelectedListener()">Start</button>
+                            <button id="listener-stop-btn" class="lab-btn" type="button" onclick="stopSelectedListener()">Stop</button>
+                            <button id="listener-stats-btn" class="lab-btn" type="button" onclick="showSelectedListenerStats()">Stats</button>
+                            <button id="listener-export-btn" class="lab-btn" type="button" onclick="exportSelectedListener()">Export</button>
+                            <button id="listener-remove-btn" class="lab-btn" type="button" disabled>Remove</button>
+                            <button id="listener-edit-btn" class="lab-btn" type="button" disabled>Edit</button>
                         </div>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="listener-modal-title">Create Listener</h2>
-                <button class="close-btn" onclick="closeListenerModal()">âœ•</button>
+                <button class="close-btn" onclick="closeListenerModal()">x</button>
             </div>
             <div class="modal-body">
                 <input id="listener-id" type="hidden" value="">
@@ -207,7 +207,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Agent Details</h2>
-                <button class="close-btn" onclick="closeModal()">âœ•</button>
+                <button class="close-btn" onclick="closeModal()">x</button>
             </div>
             <div id="modal-body" class="modal-body">
                 <!-- Populated by JS -->
@@ -226,7 +226,7 @@
         <div class="modal-content cmdk-content">
             <div class="modal-header">
                 <h2>Command Palette</h2>
-                <button class="close-btn" onclick="closeCmdk()">âœ•</button>
+                <button class="close-btn" onclick="closeCmdk()">x</button>
             </div>
             <div class="modal-body">
                 <input id="cmdk-input" class="form-input" type="text" placeholder="Type a command... (chat, listeners, loot, new listener, refresh)">

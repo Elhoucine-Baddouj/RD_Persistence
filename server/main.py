@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import logging
 import uvicorn
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse
@@ -13,8 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from models import RegisterAgentRequest
-from modules import C2Database, C2Encryption, MITREPersistenceTechniques, listener_manager
+from modules import listener_manager
 from routes import agents_safe as agents, auth_safe as auth, listeners_safe as listeners
 
 
@@ -24,7 +23,6 @@ logger = logging.getLogger(__name__)
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 WEB_STATIC_DIR = os.path.join(BASE_DIR, "web", "static")
-db = C2Database()
 
 
 def _utc_now_iso() -> str:
@@ -39,7 +37,6 @@ async def lifespan(_: FastAPI):
         yield
     finally:
         logger.info("Defensive Listener Lab stopped")
-        db.disconnect()
 
 
 app = FastAPI(
@@ -110,91 +107,11 @@ async def health_check():
             "dead": len([a for a in agents_list if a.get("status") == "dead"]),
         },
         "listeners": summary,
-        "database": {
-            "path": db.db_path,
-            "connected": db.connection is not None,
-            "note": "legacy SQLite storage is available but listeners run in-memory in lab mode",
+        "storage": {
+            "mode": "in-memory",
+            "note": "listeners and simulated agents are kept in memory for the current process",
         },
     }
-
-
-@app.get("/api/mitre/techniques", tags=["mitre"])
-async def get_mitre_techniques():
-    """Return persistence techniques for defensive mapping."""
-    techniques = MITREPersistenceTechniques.get_all_techniques()
-    formatted = {}
-    for code, data in techniques.items():
-        formatted[code] = {
-            "name": data["name"],
-            "subtechniques": data.get("subtechniques", {}),
-            "url": MITREPersistenceTechniques.get_technique_url(code),
-        }
-    return formatted
-
-
-@app.get("/api/mitre/technique/{code}", tags=["mitre"])
-async def get_mitre_technique(code: str):
-    """Return one persistence technique entry."""
-    info = MITREPersistenceTechniques.get_mitre_info(code)
-    if not info:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Technique {code} not found",
-        )
-
-    info["url"] = MITREPersistenceTechniques.get_technique_url(code)
-    return info
-
-
-@app.post("/api/test/encrypt", tags=["test"])
-async def test_encryption(plaintext: str):
-    """Simple crypto self-test used by the lab."""
-    key = b"\x00" * 32
-    encrypted = C2Encryption.encrypt(plaintext.encode(), key)
-    decrypted = C2Encryption.decrypt(encrypted, key)
-    return {
-        "original": plaintext,
-        "encrypted_hex": encrypted.hex(),
-        "decrypted": decrypted.decode(),
-        "match": plaintext == decrypted.decode(),
-    }
-
-
-@app.post("/api/test/register-agent", tags=["test"])
-async def test_register_agent():
-    """Create a sample simulated registration against the local listener lab."""
-    from models import SystemInfo
-
-    if not listener_manager.get_listener("listener_1"):
-        listener_manager.create_listener(
-            {
-                "listener_id": "listener_1",
-                "name": "Test Listener",
-                "protocol": "https",
-                "host": "127.0.0.1",
-                "port": 8443,
-                "enabled": True,
-            },
-            skip_validation=True,
-        )
-
-    request = RegisterAgentRequest(
-        listener_id="listener_1",
-        hostname="WORKSTATION-01",
-        username="admin",
-        process_id=4820,
-        system_info=SystemInfo(
-            os="Windows 10",
-            hostname="WORKSTATION-01",
-            username="admin",
-            domain="CORP",
-            pid=4820,
-            architecture="x64",
-            privileges="admin",
-        ),
-        agent_version="1.0.0",
-    )
-    return await auth.register_agent(request)
 
 
 if __name__ == "__main__":

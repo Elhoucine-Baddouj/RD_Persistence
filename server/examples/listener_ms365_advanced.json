@@ -1,107 +1,54 @@
-{
-  "_comment": "Configuration Listener - Profil MS365 Avancé",
-  "name": "MS365 Primary Listener",
+﻿{
+  "name": "Lab MS365 Example",
   "protocol": "https",
-  "host": "0.0.0.0",
-  "port": 443,
+  "host": "127.0.0.1",
+  "port": 8443,
   "profile": "ms365",
   "enabled": true,
   "use_ssl": true,
-  "cert_file": "/path/to/cert.pem",
-  "key_file": "/path/to/key.pem",
   "config": {
-    "profile": "ms365",
     "http_config": {
       "method": "POST",
-      "uris": [
-        "/api/auth/token",
-        "/autodiscover/metadata/messages",
-        "/owa/autodiscover.xml",
-        "/api/graph/me",
-        "/mail/api/sync",
-        "/drive/api/share"
-      ],
+      "uris": ["/lab/heartbeat", "/api/status", "/sync"],
       "user_agents": [
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0",
-        "OutlookIos/5.0 (iPhone; U; CPU like Mac OS X)",
-        "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; Trident/6.0)"
+        "LabSimulator/1.0",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "OutlookIos/5.0"
       ],
       "headers": {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "Accept": "application/json, text/plain, */*",
+        "Accept": "*/*",
         "Accept-Language": "en-US,en;q=0.9",
-        "Accept-Encoding": "gzip, deflate, br",
-        "X-Office-Version": "365",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache"
+        "X-Lab-Profile": "ms365"
       },
-      "callback_port": 443,
-      "host_rotation": true
-    },
-    "response_config": {
-      "page_404": "<html><head><title>404 Not Found</title></head><body><h1>404 - Page Not Found</h1></body></html>",
-      "page_error": "<html><head><title>500 Internal Server Error</title></head><body><h1>500 - Internal Server Error</h1></body></html>",
-      "page_payload": "<html><head><title>OK</title></head><body><p>OK</p></body></html>",
-      "response_headers": {
-        "Content-Type": "application/json; charset=utf-8",
-        "Server": "Microsoft-IIS/10.0",
-        "X-AspNet-Version": "4.0.30319",
-        "X-Powered-By": "ASP.NET"
-      }
+      "callback_port": 8443,
+      "host_rotation": false
     },
     "beacon_config": {
       "beacon_interval": 5,
-      "jitter": 0.35,
-      "max_retries": 5,
-      "retry_delay": 10,
-      "timeout": 15,
-      "use_sleep_obfuscation": true,
-      "sleep_obfuscation_type": "ekko"
+      "jitter": 0.3,
+      "max_retries": 3,
+      "retry_delay": 0,
+      "timeout": 10,
+      "use_sleep_obfuscation": false,
+      "sleep_obfuscation_type": "none"
     },
     "ssl_config": {
       "use_ssl": true,
-      "cert_file": "/path/to/cert.pem",
-      "key_file": "/path/to/key.pem",
-      "ca_cert": null,
       "verify_peer": false,
-      "cipher_suites": [
-        "ECDHE-RSA-AES256-GCM-SHA384",
-        "ECDHE-RSA-AES128-GCM-SHA256",
-        "DHE-RSA-AES256-GCM-SHA384",
-        "DHE-RSA-AES128-GCM-SHA256"
-      ],
-      "tls_version": "1.3",
-      "cert_expiry_days": 365,
-      "self_signed": true
+      "tls_version": "simulation",
+      "self_signed": false
     },
     "encryption_config": {
-      "encryption_type": "aes-256-gcm",
-      "key": null,
-      "iv": null,
+      "encryption_type": "simulation",
       "generate_key": true,
       "hmac_enabled": true
     },
     "domain_fronting_config": {
-      "enabled": true,
-      "front_domain": "office365.com",
-      "real_domain": "c2.attacker.com",
-      "domain_header": "Host"
-    },
-    "proxy_config": {
-      "enabled": false,
-      "proxy_type": "http",
-      "host": "",
-      "port": 8080,
-      "username": null,
-      "password": null,
-      "verify_ssl": true
+      "enabled": false
     }
   },
   "metadata": {
-    "organization": "Red Team",
-    "operation": "Project Stealth",
-    "start_date": "2026-04-01",
-    "target_network": "Corporate Network"
+    "purpose": "local lab example",
+    "mode": "defensive-simulation"
   }
 }

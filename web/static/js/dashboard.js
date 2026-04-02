@@ -8,8 +8,8 @@ let selectedAgentId = null;
 let activeCmdkIndex = 0;
 let eventsWidth = 330;
 let bottomHeight = 180;
-const EVENTS_WIDTH_KEY = "c2_events_width";
-const BOTTOM_HEIGHT_KEY = "c2_bottom_height";
+const EVENTS_WIDTH_KEY = "lab_events_width";
+const BOTTOM_HEIGHT_KEY = "lab_bottom_height";
 const CMDK_ACTIONS = [
     { id: "chat", label: "Switch: Lab Console", run: () => switchBottomTab("chat") },
     { id: "loot", label: "Switch: Detection Notes", run: () => switchBottomTab("loot") },
@@ -136,7 +136,7 @@ function applyEventsLayout() {
 }
 
 function initBottomResizer() {
-    const app = document.querySelector(".havoc-app");
+    const app = document.querySelector(".lab-app");
     const resizer = document.getElementById("bottom-resizer");
     if (!app || !resizer) return;
 
@@ -170,7 +170,7 @@ function initBottomResizer() {
 }
 
 function applyBottomLayout() {
-    const app = document.querySelector(".havoc-app");
+    const app = document.querySelector(".lab-app");
     if (!app) return;
     app.style.gridTemplateRows = `38px 1fr 12px ${bottomHeight}px`;
 }
@@ -422,7 +422,7 @@ function renderListenersTable() {
             <td>${l.port ?? "-"}</td>
             <td>${l.profile ?? "-"}</td>
             <td>${status}</td>
-            <td>${(l.listener_id ?? "-").toString().slice(0, 16)}</td>
+            <td title="${l.listener_id ?? "-"}">${l.listener_id ?? "-"}</td>
         `;
         tbody.appendChild(tr);
     });
